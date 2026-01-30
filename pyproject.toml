@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "midas-finance"
+version = "0.1.0"
+description = "Personal finance manager with receipt OCR and AI coaching"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Bilal Machraa", email = "bilal.machraa@gmail.com"}
+]
+requires-python = ">=3.9"
+keywords = ["finance", "ocr", "receipts", "budget", "personal-finance"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "psycopg2-binary>=2.9.9",
+    "google-generativeai>=0.8.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/bilalmachraa82/midas-finance"
+Repository = "https://github.com/bilalmachraa82/midas-finance.git"
+Issues = "https://github.com/bilalmachraa82/midas-finance/issues"
+
+[project.scripts]
+midas-ocr = "midas.cli:ocr_main"
+midas-query = "midas.cli:query_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 88
+target-version = ["py39"]
+
+[tool.ruff]
+line-length = 88
+select = ["E", "F", "I"]

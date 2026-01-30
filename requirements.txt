@@ -1,0 +1,10 @@
+# MIDAS Dependencies
+
+# Database
+psycopg2-binary>=2.9.9
+
+# Google Gemini AI (OCR)
+google-generativeai>=0.8.0
+
+# CLI utilities
+python-dotenv>=1.0.0
